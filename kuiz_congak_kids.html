@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7657c8">
+<title>Kuiz Congak Kids</title>
+<style>
+:root{--purple:#7657c8;--purple2:#9278e4;--pink:#ff8eb5;--yellow:#ffd66b;--mint:#8edfc1;--ink:#302b46;--muted:#77738a;--paper:#fff;--bg:#f7f3ff;--line:#e9e2f5;--green:#2f9b70;--red:#d96778}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:15px;padding:12px 16px;font-weight:800}
+header{background:linear-gradient(135deg,#7657c8,#aa79dd);color:white;padding:22px 16px 26px;border-radius:0 0 28px 28px}
+.wrap{max-width:980px;margin:auto;padding:0 14px}
+.brand{display:flex;align-items:center;gap:12px}.mascot{font-size:42px;background:#ffffff2b;border-radius:18px;padding:7px}
+h1{font-size:clamp(25px,5vw,36px);margin:0}header p{margin:5px 0 0;color:#f2eaff}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 4px}
+nav button{background:#fff;color:var(--purple);white-space:nowrap;padding:10px 14px}
+nav button.active{background:var(--yellow);color:#59431a}
+main{padding:12px 0 40px}.page{display:none}.page.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:17px;margin:10px 0;box-shadow:0 6px 20px #47336c0a}
+.welcome{background:linear-gradient(120deg,#fff2f8,#fff9e6);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.welcome h2{margin:0 0 5px}.welcome p{margin:0;color:var(--muted)}.big-emoji{font-size:55px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:180px}
+label{display:block;font-weight:800;font-size:13px;margin-bottom:6px}
+input,select{width:100%;border:1.5px solid #ddd4ef;border-radius:12px;padding:12px;background:white;color:var(--ink);outline-color:var(--purple)}
+.primary{background:var(--purple);color:white}.pink{background:var(--pink);color:#54213b}.yellow{background:var(--yellow);color:#624b12}.soft{background:#f0eaff;color:var(--purple)}.mint{background:#e4f8ef;color:#236c50}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#faf8ff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stat b{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 9px}.sectionhead h3{margin:0}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 4px;text-align:center;color:var(--ink);min-height:66px}
+.day b{display:block;font-size:15px}.day small{font-size:10px;color:var(--muted)}.day.done{background:#e9f9f1;border-color:#9bdcc0}.day.today{outline:2px solid var(--purple)}
+.day .star{font-size:14px}
+.opgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.op{padding:13px;border-radius:16px;text-align:left;background:#f5f0ff;color:var(--ink)}.op:nth-child(2){background:#fff0f5}.op:nth-child(3){background:#fff8df}.op:nth-child(4){background:#e9f8f1}
+.op strong{display:block;font-size:16px}.op small{color:var(--muted)}
+.question-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.qcard{border:1px solid var(--line);border-radius:15px;padding:13px;background:white}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:8px}
+.lazim{font: bold 27px/1.25 "Courier New",monospace;text-align:right;width:max-content;min-width:100px;margin:4px auto 12px}
+.lazim .under{border-bottom:2px solid var(--ink);padding-bottom:4px}
+.mathline{text-align:center;font-size:26px;font-weight:900;margin:17px 0}
+.answer{display:flex;justify-content:center;align-items:center;gap:8px}.answer input{max-width:105px;text-align:center;font-size:21px;font-weight:900}
+.feedback{text-align:center;font-size:12px;min-height:17px;margin-top:7px;color:var(--muted)}
+.qcard.ok{border:2px solid var(--green);background:#f1fff8}.qcard.no{border:2px solid var(--red);background:#fff5f6}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.progress{height:12px;background:#eee8f8;border-radius:99px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,var(--pink),var(--purple2));width:0}
+.badge{display:inline-block;border-radius:99px;background:#fff2c9;padding:5px 10px;font-size:12px;font-weight:800;color:#76591c}
+.hidden{display:none!important}.muted{color:var(--muted)}.center{text-align:center}
+.parent-table{width:100%;border-collapse:collapse;font-size:13px}.parent-table th,.parent-table td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center}.parent-table th{color:var(--muted)}
+.stars{font-size:27px;letter-spacing:2px}.notice{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:0 12px 24px}
+@media(min-width:700px){.days{grid-template-columns:repeat(10,1fr)}}
+@media print{header,nav,.no-print,footer{display:none!important}.page{display:none!important}#quizPage{display:block!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="mascot">🐻</div><div><h1>Kuiz Congak Kids</h1><p>Belajar sikit-sikit, hebat setiap hari! ⭐</p></div></div>
+</div></header>
+<div class="wrap">
+<nav class="no-print">
+ <button class="active" data-page="home">🏠 Utama</button>
+ <button data-page="quizPage">✏️ Mula Kuiz</button>
+ <button data-page="parentPage">👨‍👩‍👧 Ibu Bapa</button>
+ <button data-page="rewardsPage">🏆 Bintang Saya</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="card welcome">
+  <div class="grow"><h2>Hai, jom congak! 🌈</h2><p>Siapkan 30 soalan setiap hari dan kumpul bintang.</p></div><div class="big-emoji">🦊</div>
+ </div>
+ <div class="card">
+  <div class="row">
+   <div class="grow"><label for="childName">Nama anak</label><input id="childName" maxlength="35" placeholder="Masukkan nama anak"></div>
+   <div class="grow"><label for="childClass">Kelas (pilihan)</label><input id="childClass" maxlength="25" placeholder="Contoh: Tahun 2"></div>
+  </div>
+  <div class="actions"><button class="primary" id="saveProfile">Simpan profil</button><span id="profileMsg" class="muted"></span></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>📊 Kemajuan 30 hari</h3><span class="badge" id="overallPct">0% selesai</span></div>
+  <div class="progress"><div id="overallBar"></div></div>
+  <div class="stats" style="margin-top:13px">
+   <div class="stat"><b id="daysDone">0/30</b><span>Hari selesai</span></div>
+   <div class="stat"><b id="totalStars">0 ⭐</b><span>Bintang terkumpul</span></div>
+   <div class="stat"><b id="average">—</b><span>Purata markah</span></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>🗓️ Pilih hari latihan</h3><span class="muted">30 soalan sehari</span></div>
+  <div class="days" id="dayGrid"></div>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">Apa yang akan dipelajari?</h3>
+  <div class="opgrid">
+   <div class="op">➕ <strong>Tambah</strong><small>Dalam lingkungan 1–100</small></div>
+   <div class="op">➖ <strong>Tolak</strong><small>Dalam lingkungan 1–100</small></div>
+   <div class="op">✖️ <strong>Darab</strong><small>Sifir 1 hingga 5</small></div>
+   <div class="op">➗ <strong>Bahagi</strong><small>Sifir 1 hingga 5</small></div>
+  </div>
+ </div>
+</section>
+<section id="quizPage" class="page">
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><div><h2 id="quizHeading" style="margin:0">Hari 1</h2><p class="muted" style="margin:5px 0">Isi jawapan sendiri. Tiada pilihan jawapan.</p></div><span class="badge" id="quizCounter">30 soalan</span></div>
+  <div id="quizContent"></div>
+  <div class="actions no-print"><button class="primary" id="checkAnswers">Semak jawapan</button><button class="soft" id="clearAnswers">Kosongkan</button><button class="yellow" id="printQuiz">Cetak</button></div>
+  <div id="quizResult" class="center" style="margin-top:14px;font-weight:900" aria-live="polite"></div>
+ </div>
+</section>
+<section id="parentPage" class="page">
+ <div class="card">
+  <h2 style="margin-top:0">👨‍👩‍👧 Dashboard Ibu Bapa</h2>
+  <p class="muted" id="parentName">Profil anak belum diisi.</p>
+  <div class="stats">
+   <div class="stat"><b id="pDays">0</b><span>Hari selesai</span></div>
+   <div class="stat"><b id="pStars">0</b><span>Jumlah bintang</span></div>
+   <div class="stat"><b id="pAvg">—</b><span>Purata markah</span></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>Rekod latihan harian</h3><button class="soft no-print" id="exportCsv">Muat turun CSV</button></div>
+  <div style="overflow-x:auto"><table class="parent-table"><thead><tr><th>Hari</th><th>Markah</th><th>Bintang</th><th>Status</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+  <p class="notice">Rekod disimpan pada pelayar iPad ini. Eksport CSV boleh digunakan untuk menyimpan salinan rekod.</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">📦 Simpanan & sandaran</h3>
+  <p class="notice">Data disimpan secara setempat pada peranti ini. Untuk mengelakkan rekod hilang, eksport salinan CSV secara berkala. Jangan padam data laman web Safari jika mahu mengekalkan rekod.</p>
+  <div class="actions no-print"><button class="soft" id="backupBtn">Eksport sandaran JSON</button><label class="soft" style="padding:12px 16px;border-radius:15px;cursor:pointer">Import sandaran JSON<input type="file" id="restoreFile" accept=".json,application/json" class="hidden"></label><button class="pink" id="resetData">Padam semua rekod</button></div>
+  <p id="backupMsg" class="notice"></p>
+ </div>
+</section>
+<section id="rewardsPage" class="page">
+ <div class="card center">
+  <div style="font-size:62px">🏆</div><h2 style="margin:5px 0">Galeri Bintang</h2><p class="muted">Setiap usaha membawa ganjaran!</p>
+  <div class="stars" id="starDisplay">☆☆☆☆☆</div><h2 id="rewardTotal">0 bintang</h2>
+ </div>
+ <div class="card"><h3 style="margin-top:0">Lencana pencapaian</h3><div id="badges" class="opgrid"></div></div>
+ <div class="card"><h3 style="margin-top:0">Ganjaran markah</h3><p>⭐ 1–14 markah: 1 bintang</p><p>⭐⭐ 15–24 markah: 2 bintang</p><p>⭐⭐⭐ 25–30 markah: 3 bintang</p><p class="notice">Bintang diberikan apabila latihan hari itu disemak dan markah direkodkan.</p></div>
+</section>
+</main>
+</div>
+<footer>Kuiz Congak Kids · Latihan Matematik 30 Hari · Dibina untuk kegunaan keluarga</footer>
+<script>
+const KEY='kuizCongakKids_v1';
+const fresh=()=>({profile:{name:'',klass:''},records:{}});
+let state=loadState(),currentDay=1,questions=[];
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function saveState(){localStorage.setItem(KEY,JSON.stringify(state))}
+function el(id){return document.getElementById(id)}
+function rand(seed){let x=seed>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}}
+function ri(r,a,b){return Math.floor(r()*(b-a+1))+a}
+function makeQuestions(day){
+ const r=rand(919191+day*877),q=[];
+ for(let i=0;i<8;i++){let a=ri(r,1,99),b=ri(r,1,100-a);q.push({t:'add',a,b,ans:a+b})}
+ for(let i=0;i<8;i++){let a=ri(r,2,100),b=ri(r,1,a-1);q.push({t:'sub',a,b,ans:a-b})}
+ for(let i=0;i<7;i++){let a=ri(r,1,5),b=ri(r,1,12);q.push({t:'mul',a,b,ans:a*b})}
+ for(let i=0;i<7;i++){let b=ri(r,1,5),c=ri(r,1,12);q.push({t:'div',a:b*c,b,ans:c})}
+ const groups=[q.slice(0,8),q.slice(8,16),q.slice(16,23),q.slice(23)];
+ let out=[];for(let i=0;i<8;i++)for(const g of groups)if(g[i])out.push(g[i]);return out;
+}
+const ops={add:'Tambah',sub:'Tolak',mul:'Darab',div:'Bahagi'};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='parentPage')renderParent();if(id==='rewardsPage')renderRewards();if(id==='home')renderHome();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function renderHome(){
+ el('childName').value=state.profile.name||'';el('childClass').value=state.profile.klass||'';
+ const rec=Object.values(state.records),done=rec.length,stars=rec.reduce((s,r)=>s+(r.stars||0),0),avg=done?Math.round(rec.reduce((s,r)=>s+r.score,0)/done):null;
+ el('daysDone').textContent=done+'/30';el('totalStars').textContent=stars+' ⭐';el('average').textContent=avg===null?'—':avg+'/30';
+ const pct=Math.round(done/30*100);el('overallPct').textContent=pct+'% selesai';el('overallBar').style.width=pct+'%';
+ const grid=el('dayGrid');grid.innerHTML='';
+ for(let d=1;d<=30;d++){let rec=state.records[d],b=document.createElement('button');b.className='day'+(rec?' done':'')+(d===currentDay?' today':'');b.innerHTML=`<b>Hari ${d}</b><small>${rec?rec.score+'/30':'Belum dibuat'}</small><div class="star">${rec?'⭐'.repeat(rec.stars):'☆'}</div>`;b.onclick=()=>startDay(d);grid.appendChild(b)}
+}
+function startDay(day){currentDay=day;questions=makeQuestions(day);renderQuiz();showPage('quizPage')}
+function renderQuiz(){
+ el('quizHeading').textContent='Latihan Hari '+currentDay;el('quizResult').textContent='';el('quizCounter').textContent='30 soalan';
+ const root=el('quizContent');root.innerHTML='';
+ const titles={add:'➕ Tambah',sub:'➖ Tolak',mul:'✖️ Darab',div:'➗ Bahagi'};
+ for(const type of ['add','sub','mul','div']){
+  const heading=document.createElement('h3');heading.textContent=titles[type];heading.style.margin='22px 2px 10px';root.appendChild(heading);
+  const grid=document.createElement('div');grid.className='question-grid';
+  questions.forEach((q,i)=>{if(q.t!==type)return;
+   const card=document.createElement('div');card.className='qcard';card.dataset.i=i;
+   let top=document.createElement('div');top.className='qmeta';top.innerHTML=`<span>Soalan ${i+1}</span><span>${ops[type]}</span>`;card.appendChild(top);
+   if(type==='add'||type==='sub'){let v=document.createElement('div');v.className='lazim';v.innerHTML=`<div>${q.a}</div><div class="under">${type==='add'?'+':'−'} ${q.b}</div>`;card.appendChild(v)}
+   else{let m=document.createElement('div');m.className='mathline';m.textContent=`${q.a} ${type==='mul'?'×':'÷'} ${q.b} =`;card.appendChild(m)}
+   let row=document.createElement('div');row.className='answer';let input=document.createElement('input');input.type='number';input.inputMode='numeric';input.id='a'+i;input.placeholder='?';input.setAttribute('aria-label','Jawapan soalan '+(i+1));row.appendChild(input);card.appendChild(row);
+   let fb=document.createElement('div');fb.className='feedback';fb.id='f'+i;card.appendChild(fb);grid.appendChild(card);
+  });root.appendChild(grid);
+ }
+}
+function grade(){
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{let input=el('a'+i),card=document.querySelector(`[data-i="${i}"]`),fb=el('f'+i);card.classList.remove('ok','no');
+ if(input.value.trim()===''){card.classList.add('no');fb.textContent='Belum dijawab';return}
+ answered++;if(Number(input.value)===q.ans){score++;card.classList.add('ok');fb.textContent='Bagus! Betul 🌟'}else{card.classList.add('no');fb.textContent='Belum tepat. Cuba semak semula.'}
+ });
+ let stars=score>=25?3:score>=15?2:1;
+ const old=state.records[currentDay];
+ if(!old||score>old.score){state.records[currentDay]={score,stars,date:new Date().toISOString().slice(0,10),answered};saveState()}
+ const best=state.records[currentDay];
+ el('quizResult').innerHTML=`Markah percubaan ini: ${score}/30 · ${'⭐'.repeat(stars)}<br><small class="muted">Rekod terbaik Hari ${currentDay}: ${best.score}/30</small>`;
+ el('quizCounter').textContent=answered+'/30 dijawab';
+}
+function renderParent(){
+ const rec=Object.entries(state.records).sort((a,b)=>Number(a[0])-Number(b[0])),done=rec.length,total=rec.reduce((s,[d,r])=>s+r.stars,0),avg=done?Math.round(rec.reduce((s,[d,r])=>s+r.score,0)/done):null;
+ el('parentName').textContent=(state.profile.name||'Anak')+(state.profile.klass?' · '+state.profile.klass:'');
+ el('pDays').textContent=done+'/30';el('pStars').textContent=total;el('pAvg').textContent=avg===null?'—':avg+'/30';
+ el('recordRows').innerHTML=Array.from({length:30},(_,i)=>{let d=i+1,r=state.records[d];return `<tr><td>Hari ${d}</td><td>${r?r.score+'/30':'—'}</td><td>${r?'⭐'.repeat(r.stars):'—'}</td><td>${r?'Selesai':'Belum'}</td></tr>`}).join('');
+}
+function renderRewards(){
+ let rec=Object.values(state.records),stars=rec.reduce((s,r)=>s+r.stars,0),done=rec.length;
+ el('rewardTotal').textContent=stars+' bintang';el('starDisplay').textContent='⭐'.repeat(Math.min(5,stars))+'☆'.repeat(Math.max(0,5-Math.min(5,stars)));
+ const badges=[['🌱','Permulaan Hebat',done>=1],['🔥','3 Hari Berusaha',done>=3],['🏅','Seminggu Berlatih',done>=7],['🌈','Separuh Perjalanan',done>=15],['👑','Juara 30 Hari',done>=30],['💫','Kumpul 30 Bintang',stars>=30]];
+ el('badges').innerHTML=badges.map(([ico,name,yes])=>`<div class="op" style="opacity:${yes?1:.42}">${ico} <strong>${name}</strong><small>${yes?'Diperoleh!':'Belum diperoleh'}</small></div>`).join('');
+}
+el('saveProfile').onclick=()=>{state.profile.name=el('childName').value.trim();state.profile.klass=el('childClass').value.trim();saveState();el('profileMsg').textContent='Profil disimpan!';renderHome()};
+el('checkAnswers').onclick=grade;
+el('clearAnswers').onclick=()=>{document.querySelectorAll('#quizContent input').forEach(x=>x.value='');document.querySelectorAll('.qcard').forEach(x=>x.classList.remove('ok','no'));document.querySelectorAll('.feedback').forEach(x=>x.textContent='');el('quizResult').textContent=''};
+el('printQuiz').onclick=()=>window.print();
+el('exportCsv').onclick=()=>{let rows=[['Hari','Tarikh','Markah','Bintang','Dijawab'],...Array.from({length:30},(_,i)=>{let r=state.records[i+1];return [i+1,r?.date||'',r?.score??'',r?.stars??'',r?.answered??'']})];download('rekod-kuiz-congak.csv',rows.map(r=>r.join(',')).join('\n'),'text/csv;charset=utf-8')};
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+el('backupBtn').onclick=()=>{download('sandaran-kuiz-congak-kids.json',JSON.stringify(state,null,2),'application/json');el('backupMsg').textContent='Fail sandaran telah disediakan.'};
+el('restoreFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.profile||!obj.records)throw Error();state=obj;saveState();renderHome();renderParent();el('backupMsg').textContent='Sandaran berjaya dimuatkan.'}catch(err){el('backupMsg').textContent='Fail sandaran tidak sah.'}};
+el('resetData').onclick=()=>{if(confirm('Padam semua profil dan rekod latihan? Tindakan ini tidak boleh dipulihkan kecuali ada fail sandaran.')){state=fresh();saveState();renderHome();renderParent();renderRewards();el('backupMsg').textContent='Semua rekod telah dipadam.'}};
+function init(){el('childName').value=state.profile.name||'';el('childClass').value=state.profile.klass||'';renderHome();renderParent();renderRewards();startDay(1);showPage('home')}
+init();
+</script>
+</body></html>
